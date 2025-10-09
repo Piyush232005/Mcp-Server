@@ -10,15 +10,20 @@ const server = new McpServer({
 });
 
 // Add an addition tool
-server.registerTool("add",
+server.registerTool("addTwoNumbers",
   {
-    title:"Addition Tool",
-    description:"Add two numbers",
-    inputSchema: {a: z.number(), b: z.number()},
+    title:"Add Two Numbers",
+    description:"Adds two numbers together",
+    inputSchema: {
+      a: z.number().describe("the first numner"), 
+      b: z.number().describe("the second number")
+    },
   },
-  async ({a, b}) => ({
-    content : [{type: "text" ,text: String(a + b)}] 
-  })
+  async ({a, b}) => {
+    return {
+      content : [{type: "text" ,text: String(a + b)}]
+    }  
+  }
 );
 
 
